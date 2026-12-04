@@ -1,5 +1,5 @@
 import React from 'react';
-import { Github, Linkedin, Mail, Phone } from 'lucide-react';
+import { ArrowUp, Github, Linkedin, Mail, Phone } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/portfolioData';
 import { usePortfolioLinks } from '../context/PortfolioLinksContext';
 import { NAV_ITEMS, scrollToSection } from './Navbar';
@@ -105,6 +105,17 @@ export default function Footer() {
               <Github className="h-4 w-4" />
             </button>
           )}
+
+          <button
+            type="button"
+            onClick={() => scrollToSection('home')}
+            aria-label="Back to top"
+            title="Back to top"
+            className="flex h-10 items-center gap-1 rounded-xl border border-emeraldNeon/35 bg-emeraldNeon/10 px-3 text-xs font-semibold text-emeraldNeon transition hover:bg-emeraldNeon hover:text-obsidian"
+          >
+            <ArrowUp className="h-3.5 w-3.5" />
+            Top
+          </button>
         </div>
       </div>
     </footer>

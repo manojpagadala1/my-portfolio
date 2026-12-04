@@ -76,7 +76,7 @@ export default function QuickNavDots() {
             whileTap={{ scale: 0.95 }}
             onClick={() => scrollToSection('home')}
             aria-label="Back to top"
-            className="fixed bottom-20 right-5 z-30 flex h-11 w-11 items-center justify-center rounded-2xl border border-emeraldNeon/45 bg-obsidian/90 text-emeraldNeon shadow-[0_0_24px_rgba(0,245,160,0.22)] backdrop-blur-xl transition-colors hover:bg-emeraldNeon hover:text-obsidian"
+            className="fixed bottom-6 right-5 z-30 hidden h-11 w-11 items-center justify-center rounded-2xl border border-emeraldNeon/45 bg-obsidian/90 text-emeraldNeon shadow-[0_0_24px_rgba(0,245,160,0.22)] backdrop-blur-xl transition-colors hover:bg-emeraldNeon hover:text-obsidian 2xl:flex"
           >
             <ArrowUp className="h-5 w-5" />
           </motion.button>
