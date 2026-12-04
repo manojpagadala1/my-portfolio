@@ -14,8 +14,11 @@ export default function QuickNavDots() {
       let current = NAV_ITEMS[0].id;
       for (const item of NAV_ITEMS) {
         const el = document.getElementById(item.id);
-        if (el && el.offsetTop <= marker) {
-          current = item.id;
+        if (el) {
+          const sectionTop = el.getBoundingClientRect().top + window.scrollY;
+          if (sectionTop <= marker) {
+            current = item.id;
+          }
         }
       }
       setActiveId(current);

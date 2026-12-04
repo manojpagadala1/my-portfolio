@@ -119,7 +119,8 @@ projectLinks: ${JSON.stringify(projectLinks, null, 2)},`;
                     GitHub Profile URL
                   </label>
                   <input
-                    type="url"
+                    type="text"
+                    inputMode="url"
                     value={githubProfileUrl}
                     onChange={(e) => setGithubProfileUrl(e.target.value)}
                     placeholder="https://github.com/username"
@@ -134,7 +135,8 @@ projectLinks: ${JSON.stringify(projectLinks, null, 2)},`;
                     LinkedIn Profile URL
                   </label>
                   <input
-                    type="url"
+                    type="text"
+                    inputMode="url"
                     value={linkedinProfileUrl}
                     onChange={(e) => setLinkedinProfileUrl(e.target.value)}
                     placeholder="https://linkedin.com/in/username"
@@ -147,7 +149,8 @@ projectLinks: ${JSON.stringify(projectLinks, null, 2)},`;
                     Google Drive Resume URL
                   </label>
                   <input
-                    type="url"
+                    type="text"
+                    inputMode="url"
                     value={googleDriveResumeUrl}
                     onChange={(e) => setGoogleDriveResumeUrl(e.target.value)}
                     placeholder="https://drive.google.com/file/d/..."
@@ -174,7 +177,8 @@ projectLinks: ${JSON.stringify(projectLinks, null, 2)},`;
                         </p>
                         <div className="grid gap-2.5 sm:grid-cols-2">
                           <input
-                            type="url"
+                            type="text"
+                            inputMode="url"
                             value={entry.githubUrl || ''}
                             onChange={(e) =>
                               setProjectLinks((prev) => ({
@@ -186,7 +190,8 @@ projectLinks: ${JSON.stringify(projectLinks, null, 2)},`;
                             className="w-full rounded-lg border border-white/15 bg-obsidian/80 px-3 py-2 text-xs text-white placeholder-slate-500 outline-none focus:border-emeraldNeon"
                           />
                           <input
-                            type="url"
+                            type="text"
+                            inputMode="url"
                             value={entry.liveUrl || ''}
                             onChange={(e) =>
                               setProjectLinks((prev) => ({

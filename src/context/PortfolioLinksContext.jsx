@@ -8,6 +8,7 @@ const PortfolioLinksContext = createContext(null);
 function normalizeExternalUrl(raw) {
   const trimmed = (raw || '').trim();
   if (!trimmed) return '';
+  if (/^javascript:/i.test(trimmed)) return '';
   if (/^https?:\/\//i.test(trimmed)) return trimmed;
   return `https://${trimmed}`;
 }
@@ -38,15 +39,27 @@ export function PortfolioLinksProvider({ children }) {
   }, [overrides]);
 
   const config = useMemo(() => {
-    const mergedProjects = { ...PORTFOLIO_CONFIG.projectLinks };
-    if (overrides.projectLinks) {
-      Object.keys(overrides.projectLinks).forEach((id) => {
-        mergedProjects[id] = {
-          ...(mergedProjects[id] || {}),
-          ...overrides.projectLinks[id],
-        };
-      });
-    }
+    const mergedProjects = {};
+    const allProjectIds = new Set([
+      ...Object.keys(PORTFOLIO_CONFIG.projectLinks || {}),
+      ...Object.keys(overrides.projectLinks || {}),
+    ]);
+
+    allProjectIds.forEach((id) => {
+      const base = PORTFOLIO_CONFIG.projectLinks?.[id] || {};
+      const custom = overrides.projectLinks?.[id] || {};
+      mergedProjects[id] = {
+        ...base,
+        ...custom,
+        githubUrl:
+          normalizeExternalUrl(custom.githubUrl) ||
+          normalizeExternalUrl(base.githubUrl),
+        liveUrl:
+          normalizeExternalUrl(custom.liveUrl) ||
+          normalizeExternalUrl(base.liveUrl),
+        liveLabel: custom.liveLabel?.trim() || base.liveLabel || 'Live Demo',
+      };
+    });
 
     const githubUsername =
       overrides.githubUsername?.trim() || PORTFOLIO_CONFIG.githubUsername?.trim() || '';

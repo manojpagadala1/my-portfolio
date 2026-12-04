@@ -19,12 +19,26 @@ export function getResumeViewHref(config) {
     : config?.localResumePdfPath || '/resume.pdf';
 }
 
-export function scrollToSection(id) {
+export function scrollToSection(id, updateHash = true) {
   const el = document.getElementById(id);
   if (!el) return;
   const headerOffset = 88;
-  const top = el.getBoundingClientRect().top + window.scrollY - headerOffset;
-  window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+  const top = Math.max(0, el.getBoundingClientRect().top + window.scrollY - headerOffset);
+  const reducedMotion =
+    typeof window !== 'undefined' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (updateHash && typeof window !== 'undefined') {
+    const nextHash = `#${id}`;
+    if (window.location.hash !== nextHash) {
+      window.history.replaceState(null, '', nextHash);
+    }
+  }
+
+  window.scrollTo({
+    top,
+    behavior: reducedMotion ? 'auto' : 'smooth',
+  });
 }
 
 export default function Navbar() {
@@ -41,8 +55,11 @@ export default function Navbar() {
 
       for (const item of NAV_ITEMS) {
         const el = document.getElementById(item.id);
-        if (el && el.offsetTop <= scrollMarker) {
-          current = item.id;
+        if (el) {
+          const sectionTop = el.getBoundingClientRect().top + window.scrollY;
+          if (sectionTop <= scrollMarker) {
+            current = item.id;
+          }
         }
       }
 
@@ -52,9 +69,24 @@ export default function Navbar() {
       setActiveId(current);
     };
 
+    const handleHashChange = () => {
+      const targetId = window.location.hash.replace(/^#/, '');
+      if (targetId && NAV_ITEMS.some((item) => item.id === targetId)) {
+        setActiveId(targetId);
+        scrollToSection(targetId, false);
+      }
+    };
+
     window.addEventListener('scroll', updateActive, { passive: true });
+    window.addEventListener('hashchange', handleHashChange);
     updateActive();
-    return () => window.removeEventListener('scroll', updateActive);
+    if (window.location.hash) {
+      setTimeout(handleHashChange, 120);
+    }
+    return () => {
+      window.removeEventListener('scroll', updateActive);
+      window.removeEventListener('hashchange', handleHashChange);
+    };
   }, []);
 
   const handleNavClick = (e, id) => {
@@ -63,7 +95,7 @@ export default function Navbar() {
     const wasMobileOpen = mobileOpen;
     setMobileOpen(false);
     if (wasMobileOpen) {
-      setTimeout(() => scrollToSection(id), 80);
+      requestAnimationFrame(() => scrollToSection(id));
     } else {
       scrollToSection(id);
     }
@@ -109,7 +141,7 @@ export default function Navbar() {
                 <a
                   href={`#${item.id}`}
                   onClick={(e) => handleNavClick(e, item.id)}
-                  className={`relative rounded-xl px-3 py-2 text-sm font-medium transition-colors duration-200 ${
+                  className={`relative inline-flex items-center rounded-xl px-3 py-2 text-sm font-medium transition-colors duration-200 ${
                     isActive ? 'text-emeraldNeon' : 'text-slate-300 hover:text-white'
                   }`}
                 >
@@ -117,7 +149,7 @@ export default function Navbar() {
                     <motion.span
                       layoutId="nav-active-pill"
                       transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                      className="absolute inset-0 -z-10 rounded-xl border border-emeraldNeon/35 bg-emeraldNeon/10 shadow-[0_0_16px_rgba(0,245,160,0.16)]"
+                      className="pointer-events-none absolute inset-0 -z-10 rounded-xl border border-emeraldNeon/35 bg-emeraldNeon/10 shadow-[0_0_16px_rgba(0,245,160,0.16)]"
                     />
                   )}
                   {item.label}

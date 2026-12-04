@@ -31,13 +31,13 @@ export const PORTFOLIO_CONFIG = {
   // 3. Project Links (replace "" with your real GitHub & Live Demo / Video URLs)
   projectLinks: {
     'image-search-app': {
-      githubUrl: '',
-      liveUrl: '',
+      githubUrl: 'https://github.com/manojpagadala1/image-search',
+      liveUrl: 'https://real-world-project-11-image-search.vercel.app/',
       liveLabel: 'Live Demo',
     },
     'travel-trip-login': {
-      githubUrl: '',
-      liveUrl: '',
+      githubUrl: 'https://github.com/manojpagadala1/TravelTrip_Simple_Login',
+      liveUrl: 'https://travel-trip-simple-login.vercel.app/',
       liveLabel: 'Live Demo',
     },
     'solar-ev-charging': {

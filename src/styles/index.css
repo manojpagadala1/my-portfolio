@@ -109,6 +109,7 @@ body {
 
 .btn-shimmer::after {
   content: '';
+  pointer-events: none;
   position: absolute;
   inset: 0;
   width: 45%;

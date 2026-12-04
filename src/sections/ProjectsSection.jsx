@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ChevronDown, ChevronUp, ExternalLink, Github, Layers } from 'lucide-react';
+import { ChevronDown, ChevronUp, ExternalLink, Github, Layers, Link2 } from 'lucide-react';
 import SectionHeading from '../components/SectionHeading';
 import TiltCard from '../components/TiltCard';
 import { PROJECTS } from '../data/portfolioData';
@@ -39,7 +39,7 @@ export default function ProjectsSection() {
                 key={project.id}
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
+                viewport={{ once: true, amount: 0.05 }}
                 transition={{ duration: 0.45, delay: (index % 3) * 0.08 }}
                 className="flex"
               >
@@ -96,50 +96,72 @@ export default function ProjectsSection() {
                         ))}
                       </div>
 
-                      {/* Two Action Buttons: GitHub + Live Demo / Video */}
-                      <div className="mt-6 grid grid-cols-2 gap-3 border-t border-white/10 pt-4">
-                        {hasGithub ? (
-                          <a
-                            href={links.githubUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/15 bg-white/5 px-3 py-2.5 text-xs font-semibold text-white transition hover:border-emeraldNeon/50 hover:bg-emeraldNeon/10 hover:text-emeraldNeon sm:text-sm"
-                          >
-                            <Github className="h-4 w-4" />
-                            GitHub
-                          </a>
+                      {/* Action Buttons: GitHub + Live Demo / Video */}
+                      <div className="relative z-10 mt-auto pt-6">
+                        {!hasGithub && !hasLive ? (
+                          <div className="flex items-center justify-between gap-2 border-t border-white/10 pt-4">
+                            <span className="font-mono text-[11px] text-slate-400">
+                              {project.isTemplateSlot
+                                ? 'In Progress — Links Pending'
+                                : 'Academic / Hardware Build'}
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() => openSetupModal('projects', `${project.title} — Links`)}
+                              className="inline-flex items-center gap-1.5 rounded-xl border border-dashed border-cyanNeon/35 bg-cyanNeon/5 px-3 py-2 text-xs font-medium text-cyanNeon transition hover:border-cyanNeon hover:bg-cyanNeon/15"
+                            >
+                              <Link2 className="h-3.5 w-3.5" />
+                              Add Links
+                            </button>
+                          </div>
                         ) : (
-                          <button
-                            type="button"
-                            onClick={() => openSetupModal('projects', `${project.title} — GitHub Link`)}
-                            className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-dashed border-white/20 bg-white/[0.03] px-3 py-2.5 text-xs font-medium text-slate-300 transition hover:border-emeraldNeon/50 hover:bg-emeraldNeon/10 hover:text-emeraldNeon sm:text-sm"
-                          >
-                            <Github className="h-4 w-4" />
-                            GitHub
-                          </button>
-                        )}
+                          <div className="grid grid-cols-2 gap-3 border-t border-white/10 pt-4">
+                            {hasGithub ? (
+                              <a
+                                href={links.githubUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/15 bg-white/5 px-3 py-2.5 text-xs font-semibold text-white transition hover:border-emeraldNeon/50 hover:bg-emeraldNeon/10 hover:text-emeraldNeon sm:text-sm"
+                              >
+                                <Github className="h-4 w-4" />
+                                GitHub
+                              </a>
+                            ) : (
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  openSetupModal('projects', `${project.title} — GitHub Link`)
+                                }
+                                className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-dashed border-white/20 bg-white/[0.03] px-3 py-2.5 text-xs font-medium text-slate-300 transition hover:border-emeraldNeon/50 hover:bg-emeraldNeon/10 hover:text-emeraldNeon sm:text-sm"
+                              >
+                                <Link2 className="h-3.5 w-3.5" />
+                                Add GitHub
+                              </button>
+                            )}
 
-                        {hasLive ? (
-                          <a
-                            href={links.liveUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="btn-shimmer inline-flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-emeraldNeon to-cyanNeon px-3 py-2.5 text-xs font-bold text-obsidian transition hover:opacity-95 sm:text-sm"
-                          >
-                            {liveLabel}
-                            <ExternalLink className="h-3.5 w-3.5" />
-                          </a>
-                        ) : (
-                          <button
-                            type="button"
-                            onClick={() =>
-                              openSetupModal('projects', `${project.title} — ${liveLabel}`)
-                            }
-                            className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-dashed border-cyanNeon/35 bg-cyanNeon/5 px-3 py-2.5 text-xs font-medium text-cyanNeon transition hover:bg-cyanNeon/15 sm:text-sm"
-                          >
-                            {liveLabel}
-                            <ExternalLink className="h-3.5 w-3.5" />
-                          </button>
+                            {hasLive ? (
+                              <a
+                                href={links.liveUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="btn-shimmer inline-flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-emeraldNeon to-cyanNeon px-3 py-2.5 text-xs font-bold text-obsidian transition hover:opacity-95 sm:text-sm"
+                              >
+                                {liveLabel}
+                                <ExternalLink className="h-3.5 w-3.5" />
+                              </a>
+                            ) : (
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  openSetupModal('projects', `${project.title} — ${liveLabel}`)
+                                }
+                                className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-dashed border-cyanNeon/35 bg-cyanNeon/5 px-3 py-2.5 text-xs font-medium text-cyanNeon transition hover:bg-cyanNeon/15 sm:text-sm"
+                              >
+                                <Link2 className="h-3.5 w-3.5" />
+                                Add {liveLabel}
+                              </button>
+                            )}
+                          </div>
                         )}
                       </div>
                     </div>
