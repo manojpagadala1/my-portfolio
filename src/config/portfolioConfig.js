@@ -14,10 +14,8 @@
 
 export const PORTFOLIO_CONFIG = {
   // 1. Social & GitHub Profile
-  // Example: githubUsername: "pagadalamanoj"
-  githubUsername: '',
-  // Example: githubProfileUrl: "https://github.com/pagadalamanoj"
-  githubProfileUrl: '',
+  githubUsername: 'manojpagadala1',
+  githubProfileUrl: 'https://github.com/manojpagadala1',
   // Example: linkedinProfileUrl: "https://www.linkedin.com/in/pagadala-manoj"
   linkedinProfileUrl: '',
 
